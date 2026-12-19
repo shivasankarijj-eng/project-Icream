@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICREAM | Natural Fruit Ice Cream Cafe in Thiruvarur</title>
+  <meta name="description" content="Crafted daily with 100% natural farm-fresh fruits, rich organic milk, and zero artificial preservatives. ICREAM, Thiruvarur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff8ef;
+      color: #534344;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: none; }
+    button, input, select { font: inherit; }
+
+    .serif { font-family: 'Playfair Display', serif; }
+    .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+    .eyebrow { color: #8f4953; text-transform: uppercase; letter-spacing: 1.6px; }
+    .section-head { max-width: 672px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .section-head h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 40px; line-height: 48px; color: #1e1b15; }
+
+    /* Cropped photo helper */
+    .crop { position: relative; overflow: hidden; }
+    .crop img { position: absolute; top: 0; height: 100%; }
+
+    /* Header */
+    .topbar { background: rgba(250, 243, 232, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(0,0,0,.05); position: sticky; top: 0; z-index: 50; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
+    .logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; line-height: 32px; color: #8f4953; }
+    .nav { display: flex; gap: 32px; align-items: center; }
+    .nav a { color: #534344; }
+    .nav a.active { color: #8f4953; font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 0; cursor: pointer; }
+    .btn-pink { background: #f29ba5; color: #71313a; padding: 10px 20px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.05)); }
+    .btn-wine { background: #8f4953; color: #fff; padding: 16px 32px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.05)); }
+    .btn-sand { background: #eee7dd; color: #1e1b15; padding: 16px 32px; }
+
+    /* Hero */
+    .hero { max-width: 1280px; margin: 0 auto; padding: 96px 24px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 448px; gap: 48px; }
+    .hero-text { grid-column: 1 / span 7; align-self: center; display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-visual { grid-column: 8 / span 5; align-self: center; padding: 0 18.67px; position: relative; }
+    .pill { background: rgba(255, 222, 163, .55); border-radius: 9999px; padding: 6px 16px; display: flex; gap: 8px; align-items: center; color: #261900; text-transform: uppercase; letter-spacing: .8px; }
+    .pill img { width: 14.02px; height: 20px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 56px; line-height: 64px; letter-spacing: -1.12px; color: #1e1b15; padding-top: 24px; }
+    .hero-lead { font-size: 18px; line-height: 28px; max-width: 576px; padding: 24px 12.2px 0 0; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 40px; }
+    .hero-cta .btn-wine img { width: 24.02px; height: 24px; }
+    .hero-trust { margin-top: 24px; padding-top: 25px; border-top: 1px solid rgba(133,115,116,.2); display: flex; gap: 24px; align-items: center; width: 100%; }
+    .hero-trust div { display: flex; gap: 8px; align-items: center; }
+    .hero-trust img { width: 24.02px; height: 24px; }
+    .hero-photo { aspect-ratio: 1 / 1; max-width: 448px; width: 100%; background: #f4ede2; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); }
+    .hero-photo img { left: -39.51%; width: 179.02%; }
+    .float { position: absolute; border-radius: 12px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+    .float-loved { background: #fff; border: 1px solid rgba(133,115,116,.1); padding: 17px; bottom: -24px; left: -24px; }
+    .float-loved img { width: 30px; height: 36px; }
+    .float-loved .t { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 12px; line-height: 16px; color: #1e1b15; }
+    .float-loved .s { font-size: 12px; line-height: 16px; }
+    .float-mango { background: #fcce71; padding: 16px; right: -24px; top: -24px; color: #775600; font-weight: 700; }
+    .float-mango img { width: 24.02px; height: 32px; }
+
+    /* Trust strip */
+    .strip { background: #faf3e8; border-top: 1px solid rgba(133,115,116,.1); border-bottom: 1px solid rgba(133,115,116,.1); padding: 49px 0; }
+    .strip .wrap { display: flex; gap: 32px; align-items: flex-start; justify-content: center; }
+    .strip-item { flex: 1 1 0; min-width: 0; display: flex; gap: 16px; align-items: center; }
+    .strip-icon { width: 56px; height: 56px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .strip-icon img { width: 24.02px; height: 32px; }
+    .strip-item h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; line-height: 24px; color: #1e1b15; }
+
+    /* Featured flavours */
+    .flavours { max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 64px; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; width: 100%; }
+    .card { background: #fff; border: 1px solid rgba(133,115,116,.1); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05); overflow: hidden; padding: 1px; display: flex; flex-direction: column; }
+    .card-photo { aspect-ratio: 4 / 3; background: #f4ede2; width: 100%; }
+    .card-photo img { left: -18.82%; width: 137.63%; }
+    .card-photo.alt img { left: -17.13%; width: 134.27%; }
+    .tag-top { position: absolute; top: 12px; right: 12px; border-radius: 9999px; padding: 4px 12px; z-index: 2; }
+    .card-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .card-title { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Playfair Display', serif; font-weight: 700; color: #1e1b15; margin-bottom: 8px; }
+    .card-title span { color: #8f4953; }
+    .card-foot { margin-top: 24px; padding-top: 17px; border-top: 1px solid rgba(133,115,116,.1); display: flex; justify-content: space-between; align-items: center; }
+    .chip { border-radius: 9999px; padding: 4px 10px; }
+    .icon-btn { background: none; border: 0; padding: 0; cursor: pointer; }
+    .icon-btn img { width: 34.02px; height: 44px; }
+
+    /* Story */
+    .story { background: #faf3e8; padding: 80px 0; }
+    .story-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 448px; gap: 48px; }
+    .story-text { grid-column: 7 / span 6; align-self: center; }
+    .story-text h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 40px; line-height: 48px; color: #1e1b15; padding-top: 24px; }
+    .story-text p { padding-top: 24px; }
+    .story-photo { grid-column: 1 / span 6; background: #f4ede2; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+    .story-photo img { left: -18.82%; width: 137.63%; }
+    .facts { display: flex; gap: 24px; padding-top: 40px; }
+    .fact { flex: 1 1 0; border-left: 2px solid; padding-left: 18px; }
+    .fact strong { display: block; font-family: 'Playfair Display', serif; font-weight: 700; }
+
+    /* Banner */
+    .banner { background: #f29ba5; padding: 96px 24px; overflow: hidden; }
+    .banner-inner { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; color: #71313a; }
+    .banner-icon { width: 48px; height: 48px; position: relative; }
+    .banner-icon img { position: absolute; inset: 4.17% 12.5%; width: 75%; height: 91.66%; }
+    .banner h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 40px; line-height: 48px; padding-top: 24px; }
+    .banner p { opacity: .9; max-width: 672px; padding-top: 24px; }
+    .btn-cream { background: #fff8ef; color: #1e1b15; padding: 16px 32px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); margin-top: 24px; }
+    .btn-cream img { width: 14.02px; height: 20px; }
+
+    /* Gallery */
+    .gallery { max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 64px; }
+    .gallery-row { display: flex; gap: 24px; width: 100%; }
+    .gallery-row .crop { flex: 1 1 0; min-width: 0; aspect-ratio: 1 / 1; background: #f4ede2; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+    .gallery-row .crop img { left: -41.76%; width: 183.51%; }
+
+    /* Reservation */
+    .reserve { background: #eee7dd; padding: 80px 24px; }
+    .reserve-card { background: #fff; border: 1px solid rgba(133,115,116,.1); border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); max-width: 896px; margin: 0 auto; padding: 49px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+    .reserve-head { max-width: 576px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+    .reserve-head h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 24px; line-height: 32px; color: #1e1b15; }
+    .reserve form { width: 100%; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .field label { display: block; }
+    .field input, .field select { width: 100%; background: #faf3e8; border: 1px solid #d8c1c2; border-radius: 8px; padding: 14px 17px 15px; color: #1e1b15; outline: none; }
+    .field input::placeholder { color: #6b7280; opacity: 1; }
+    .field input:focus, .field select:focus { border-color: #8f4953; box-shadow: 0 0 0 2px rgba(143,73,83,.2); }
+    .select-wrap { position: relative; }
+    .select-wrap select { appearance: none; -webkit-appearance: none; padding: 13px 40px 13px 17px; }
+    .select-wrap img { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; pointer-events: none; }
+    .form-submit { grid-column: 1 / span 3; padding-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .btn-submit { background: #8f4953; color: #fff; padding: 16px 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+    .btn-submit:disabled { opacity: .7; cursor: wait; }
+    .form-status { min-height: 24px; text-align: center; font-size: 15px; }
+    .form-status.ok { color: #2f6b2f; }
+    .form-status.err { color: #b3261e; }
+
+    /* Instagram */
+    .insta { max-width: 1280px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+    .insta-row { display: flex; gap: 16px; width: 100%; }
+    .insta-row .crop { flex: 1 1 0; min-width: 0; aspect-ratio: 1 / 1; background: #f4ede2; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .insta-row .crop img { left: -41.76%; width: 183.51%; }
+    .insta-row .crop.full img { left: 0; width: 100%; }
+
+    /* Contact */
+    .contact { background: #faf3e8; border-top: 1px solid rgba(133,115,116,.1); padding: 81px 0 80px; }
+    .contact .wrap { display: flex; gap: 48px; align-items: center; justify-content: center; }
+    .contact-info { flex: 1 1 0; min-width: 0; }
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 40px; line-height: 48px; color: #1e1b15; padding-top: 24px; }
+    .contact-info > p { padding-top: 24px; }
+    .contact-list { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-icon { width: 24.02px; height: 32px; position: relative; flex-shrink: 0; }
+    .contact-icon img { position: absolute; }
+    .contact-row strong { display: block; font-family: 'Playfair Display', serif; font-weight: 700; color: #1e1b15; }
+    .map { flex: 1 1 0; min-width: 0; height: 384px; background: #f4ede2; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); overflow: hidden; display: flex; }
+    .map-inner { flex: 1; background: #eee7dd; display: flex; align-items: center; justify-content: center; }
+    .map-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 24px; text-align: center; }
+    .map-icon { width: 48px; height: 48px; position: relative; }
+    .map-icon img { position: absolute; inset: 12.5%; width: 75%; height: 75%; }
+    .map-box strong { font-family: 'Playfair Display', serif; font-weight: 700; padding-top: 4px; }
+
+    /* Footer */
+    footer { background: #333029; border-top: 1px solid rgba(133,115,116,.2); color: #e8e2d7; }
+    footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 48px; padding-bottom: 48px; }
+    .foot-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; line-height: 28px; color: #f7f0e5; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+    .foot-copy { text-align: right; }
+
+    /* Smaller screens (the Figma frame is desktop only) */
+    @media (max-width: 1100px) {
+      .banner, .reserve { padding-left: 24px; padding-right: 24px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .hero-grid, .story-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .hero-text, .hero-visual, .story-text, .story-photo { grid-column: 1; }
+      .hero-photo { margin: 0 auto; }
+      .story-photo { aspect-ratio: 4 / 3; order: -1; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .strip .wrap, .contact .wrap, footer .wrap { flex-direction: column; align-items: flex-start; }
+      .gallery-row, .insta-row { flex-wrap: wrap; }
+      .gallery-row .crop { flex-basis: 100%; }
+      .insta-row .crop { flex-basis: calc(33.33% - 16px); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-submit { grid-column: 1; }
+      .banner h2, .section-head h2, .story-text h2, .contact-info h2 { font-size: 32px; line-height: 40px; }
+      .foot-copy { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero { padding-top: 56px; padding-bottom: 56px; }
+      .hero-trust { flex-wrap: wrap; }
+      .reserve-card { padding: 28px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="wrap">
+      <a href="#top" class="logo">ICREAM</a>
+      <nav class="nav">
+        <a href="#top" class="active">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#reserve" class="btn btn-pink">Reserve Table</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="pill">
+            <img src="assets/b3ddf817a2a8eccf.svg" alt="">
+            <span>THIRUVARUR'S LITTLE HAPPY PLACE</span>
+          </div>
+          <h1>A Little Scoop of Happiness.</h1>
+          <p class="hero-lead">Crafted daily with 100% natural farm-fresh fruits, rich organic milk, and zero artificial preservatives. Experience pure artisanal bliss right in the heart of Thiruvarur.</p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-wine">Explore Our Flavours <img src="assets/f9652941139f1fe8.svg" alt=""></a>
+            <a href="#contact" class="btn btn-sand">Visit Our Cafe</a>
+          </div>
+          <div class="hero-trust">
+            <div><img src="assets/cdc4ae2287494232.svg" alt=""><span>100% Real Fruit</span></div>
+            <div><img src="assets/cdc4ae2287494232.svg" alt=""><span>Zero Preservatives</span></div>
+            <div><img src="assets/cdc4ae2287494232.svg" alt=""><span>Artisanal Batch</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo crop">
+            <img src="assets/b9f57da4d35e8b84.png" alt="Fresh scoop of natural ice cream in a cone">
+          </div>
+          <div class="float float-loved">
+            <img src="assets/46bd62f4c20b857d.svg" alt="">
+            <div>
+              <div class="t">Loved by Locals</div>
+              <div class="s">4.9 Star Rating in Thiruvarur</div>
+            </div>
+          </div>
+          <div class="float float-mango">
+            <img src="assets/dcb4b1e95189dff7.svg" alt="">
+            <span>Seasonal Mangoes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="strip">
+      <div class="wrap">
+        <div class="strip-item">
+          <div class="strip-icon" style="background:#ffd9dc"><img src="assets/f111fabbca4128dc.svg" alt=""></div>
+          <div>
+            <h3>Real Fruit Goodness</h3>
+            <p>Handpicked fresh seasonal fruits blended into every creamy scoop.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-icon" style="background:#ffdea3"><img src="assets/28e96807f5694eb2.svg" alt=""></div>
+          <div>
+            <h3>Fresh &amp; Delicious</h3>
+            <p>Prepared daily in micro-batches to guarantee unmatched taste and texture.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-icon" style="background:#d4eab4"><img src="assets/8017913f1a73aec3.svg" alt=""></div>
+          <div>
+            <h3>Made with Love</h3>
+            <p>Rooted in artisanal traditions, served with warm Tamil hospitality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured flavours -->
+    <section class="flavours" id="menu">
+      <div class="section-head">
+        <p class="eyebrow">A TASTE OF HAPPINESS</p>
+        <h2>Our Signature Creations</h2>
+        <p style="padding-top:8px">Discover our hand-crafted seasonal flavours made with pure ingredients and authentic fruit extracts.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-photo crop">
+            <img src="assets/66d89d7b4f112a96.png" alt="Mango Magic ice cream">
+            <span class="tag-top" style="background:#fcce71;color:#775600">Bestseller</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title"><div>Mango Magic</div><span>₹140</span></div>
+              <p>Made with authentic farm-fresh Alphonso mango pulp and thick sweet cream.</p>
+            </div>
+            <div class="card-foot">
+              <span class="chip" style="background:#d4eab4;color:#112000">100% Natural</span>
+              <button type="button" class="icon-btn" aria-label="View Mango Magic"><img src="assets/2ef9332de0234dce.svg" alt=""></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-photo crop">
+            <img src="assets/167a7dd9f7d722f9.png" alt="Strawberry Bliss ice cream">
+            <span class="tag-top" style="background:#f29ba5;color:#71313a">Classic</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title"><div>Strawberry Bliss</div><span>₹130</span></div>
+              <p>Packed with hand-muddled hill strawberries for that authentic sweet-tart zing.</p>
+            </div>
+            <div class="card-foot">
+              <span class="chip" style="background:#ffd9dc;color:#3b0713">Fresh Fruit</span>
+              <button type="button" class="icon-btn" aria-label="View Strawberry Bliss"><img src="assets/2ef9332de0234dce.svg" alt=""></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-photo crop">
+            <img src="assets/31c58fe12c6286ad.png" alt="Choco Delight ice cream">
+            <span class="tag-top" style="background:#e8e2d7;color:#1e1b15">Indulgent</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title"><div>Choco Delight</div><span>₹160</span></div>
+              <p>Single-origin cocoa blended with velvety milk cream for ultimate chocolate lovers.</p>
+            </div>
+            <div class="card-foot">
+              <span class="chip" style="background:#ffdea3;color:#261900">Rich Dark</span>
+              <button type="button" class="icon-btn" aria-label="View Choco Delight"><img src="assets/2ef9332de0234dce.svg" alt=""></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-photo crop alt">
+            <img src="assets/8c00938af4a2e4bd.png" alt="Seasonal Specials ice cream">
+            <span class="tag-top" style="background:#a5ba87;color:#394a22">Limited</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title"><div>Seasonal Specials</div><span>₹180</span></div>
+              <p>Rotating artisanal flavours crafted from whatever harvest is freshest this week.</p>
+            </div>
+            <div class="card-foot">
+              <span class="chip" style="background:#d4eab4;color:#112000">Handcrafted</span>
+              <button type="button" class="icon-btn" aria-label="View Seasonal Specials"><img src="assets/2ef9332de0234dce.svg" alt=""></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand story -->
+    <section class="story" id="about">
+      <div class="wrap">
+        <div class="story-grid">
+          <div class="story-text">
+            <p class="eyebrow">THE STORY BEHIND EVERY SCOOP</p>
+            <h2>Rooted in Tradition, Crafted for Today.</h2>
+            <p>Founded in the cultural historic town of Thiruvarur, ICREAM was born out of a simple passion: to serve ice cream the way nature intended. We skipped the artificial essences, synthetic food colorings, and commercial powders, returning to true farm-to-cone craft.</p>
+            <p>Every morning, our master makers source fresh local fruits and pure dairy, transforming them into rich, textured masterpieces that celebrate authentic flavor profiles.</p>
+            <div class="facts">
+              <div class="fact" style="border-color:#8f4953">
+                <strong style="color:#8f4953">100%</strong>
+                <span>Natural Ingredients</span>
+              </div>
+              <div class="fact" style="border-color:#7a5900">
+                <strong style="color:#7a5900">Daily</strong>
+                <span>Fresh Micro-Batches</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-photo crop">
+            <img src="assets/c3b8ac0909d6eeed.png" alt="ICREAM team crafting ice cream">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand statement banner -->
+    <section class="banner">
+      <div class="banner-inner">
+        <div class="banner-icon"><img src="assets/862a2ba7a863fc64.svg" alt=""></div>
+        <h2>Real Fruits. Real Flavours. Real Happiness.</h2>
+        <p>Step into our cozy boutique parlour in Thiruvarur and treat yourself to a genuine sensory delight. Your tastebuds will thank you.</p>
+        <a href="#menu" class="btn btn-cream">View Full Menu <img src="assets/2a6ed06b9baac2c0.svg" alt=""></a>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+      <div class="section-head">
+        <p class="eyebrow">A SWEET LITTLE PLACE IN THIRUVARUR</p>
+        <h2>Atmosphere &amp; Moments</h2>
+      </div>
+      <div class="gallery-row">
+        <div class="crop"><img src="assets/45acb9dcd59f24c7.png" alt="Inside the ICREAM cafe"></div>
+        <div class="crop"><img src="assets/b3bd4c83dc12bb75.png" alt="Ice cream served at ICREAM"></div>
+        <div class="crop"><img src="assets/ca0e018c9fd7e1ee.png" alt="Guests enjoying ICREAM"></div>
+      </div>
+    </section>
+
+    <!-- Reservation / enquiry form -->
+    <section class="reserve" id="reserve">
+      <div class="reserve-card">
+        <div class="reserve-head">
+          <h2>Your Sweet Spot Is Waiting</h2>
+          <p>Reserve a table for your family and friends for a delightful evening out in Thiruvarur.</p>
+        </div>
+        <form id="enquiry-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="enquiry-name">Your Name</label>
+              <input type="text" id="enquiry-name" name="name" placeholder="e.g. Anand Kumar" autocomplete="name" required maxlength="100">
+            </div>
+            <div class="field">
+              <label for="enquiry-phone">Phone Number</label>
+              <input type="tel" id="enquiry-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required maxlength="25">
+            </div>
+            <div class="field">
+              <label for="enquiry-guests">Guests &amp; Time</label>
+              <div class="select-wrap">
+                <select id="enquiry-guests">
+                  <option>2 Guests • 6:00 PM</option>
+                  <option>2 Guests • 7:00 PM</option>
+                  <option>4 Guests • 6:00 PM</option>
+                  <option>4 Guests • 7:00 PM</option>
+                  <option>6 Guests • 7:00 PM</option>
+                </select>
+                <img src="assets/b21720e63176b141.svg" alt="">
+              </div>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-submit" id="enquiry-submit">Confirm Table Reservation</button>
+              <p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Instagram -->
+    <section class="insta">
+      <div class="section-head">
+        <p class="eyebrow">FOLLOW THE SWEETNESS</p>
+        <h2>@icream.thiruvarur</h2>
+      </div>
+      <div class="insta-row">
+        <div class="crop"><img src="assets/32cc48542462d9ab.png" alt="ICREAM on Instagram"></div>
+        <div class="crop"><img src="assets/923dba7d95051a29.png" alt="ICREAM on Instagram"></div>
+        <div class="crop"><img src="assets/d8b67ce53627ae90.png" alt="ICREAM on Instagram"></div>
+        <div class="crop full"><img src="assets/410fe093824b5c8d.png" alt="ICREAM on Instagram"></div>
+        <div class="crop"><img src="assets/1b795ec40d900969.png" alt="ICREAM on Instagram"></div>
+        <div class="crop"><img src="assets/8ac8a785293c0986.png" alt="ICREAM on Instagram"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-info">
+          <p class="eyebrow">COME SAY HELLO!</p>
+          <h2>Visit Our Parlour</h2>
+          <p>Drop by for a cone after your evening stroll or order your favorite pints to take home. We are located right in the vibrant center of Thiruvarur.</p>
+          <div class="contact-list">
+            <div class="contact-row">
+              <div class="contact-icon"><img src="assets/7c8b98f30dbffc60.svg" alt="" style="inset:18.75% 16.74% 18.75% 16.65%;width:66.61%;height:62.5%"></div>
+              <div><strong>Address</strong><span>123, South Street, Near Ratha Ther, Thiruvarur, Tamil Nadu 610001</span></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon"><img src="assets/9c0fb2e46fea41c7.svg" alt="" style="inset:18.75% 8.41% 18.75% 8.33%;width:83.26%;height:62.5%"></div>
+              <div><strong>Opening Hours</strong><span>Monday – Sunday: 11:00 AM – 11:00 PM</span></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon"><img src="assets/e79a1c41d9358b58.svg" alt="" style="inset:21.88% 12.57% 21.88% 12.49%;width:74.94%;height:56.24%"></div>
+              <div><strong>Phone</strong><span>+91 4366 223344 / +91 94433 11223</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="map">
+          <div class="map-inner">
+            <div class="map-box">
+              <div class="map-icon"><img src="assets/fefd54441f37469f.svg" alt=""></div>
+              <strong>Thiruvarur Town Centre Map</strong>
+              <span>123, South Street, Thiruvarur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="foot-logo">ICREAM</div>
+        <p style="padding-top:8px">Natural fruit ice cream cafe in Thiruvarur.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#top">Privacy Policy</a>
+        <a href="#top">Terms of Service</a>
+        <a href="#top">Instagram</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="foot-copy">© 2024 ICREAM Boutique. All rights reserved. Thiruvarur.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Google Apps Script Web App (writes to the "Responses" sheet)
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqNFmu9w9iflXsNQ3FMJtniXI7p2ix-KUjBWa6HQLbV3XdEik4eVDn4BYGBCFsPoEoUA/exec';
+
+    (function () {
+      var form = document.getElementById('enquiry-form');
+      var nameInput = document.getElementById('enquiry-name');
+      var phoneInput = document.getElementById('enquiry-phone');
+      var button = document.getElementById('enquiry-submit');
+      var status = document.getElementById('enquiry-status');
+
+      function setStatus(message, type) {
+        status.textContent = message;
+        status.className = 'form-status' + (type ? ' ' + type : '');
+      }
+
+      function validPhone(value) {
+        if (!/^[0-9+\-()\s]+$/.test(value)) return false;
+        var digits = value.replace(/\D/g, '');
+        return digits.length >= 7 && digits.length <= 15;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
+
+        if (name.length < 2) {
+          setStatus('Please enter your name.', 'err');
+          nameInput.focus();
+          return;
+        }
+        if (!validPhone(phone)) {
+          setStatus('Please enter a valid phone number.', 'err');
+          phoneInput.focus();
+          return;
+        }
+
+        button.disabled = true;
+        setStatus('Sending…', '');
+
+        // Only name and phone are sent; the sheet's Email column stays empty.
+        var body = new URLSearchParams({ name: name, phone: phone });
+
+        fetch(APPS_SCRIPT_URL, { method: 'POST', body: body })
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            if (data && data.success === true) {
+              form.reset();
+              setStatus('Thank you! Your reservation request has been received.', 'ok');
+            } else {
+              setStatus('Sorry, we could not save your details. Please check them and try again.', 'err');
+            }
+          })
+          .catch(function () {
+            setStatus('Something went wrong. Please try again in a moment.', 'err');
+          })
+          .then(function () {
+            button.disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
